@@ -1,288 +1,455 @@
-import styled from 'styled-components';
+import { Link } from 'react-router-dom';
+import styled, { keyframes } from 'styled-components';
+
+const marquee = keyframes`
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+`;
 
 const PageContainer = styled.div`
   width: 100%;
   background: ${({ theme }) => theme.colors.white};
+  color: ${({ theme }) => theme.colors.darkText};
 `;
 
-// Hero Section
 const HeroSection = styled.section`
-  padding: 6rem 4rem 4rem;
-  max-width: 1200px;
+  max-width: 1160px;
   margin: 0 auto;
+  padding: 5rem 4rem 2.5rem;
 
   @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    padding: 4rem 2rem;
+    padding: 3.5rem 2rem 2rem;
   }
 `;
 
-const SmallLabel = styled.p`
-  color: ${({ theme }) => theme.colors.grayText};
-  text-transform: uppercase;
+const Eyebrow = styled.p`
+  font-size: 0.85rem;
+  font-weight: 700;
   letter-spacing: 2px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
+  text-transform: uppercase;
+  color: ${({ theme }) => theme.colors.grayText};
+  margin-bottom: 1.25rem;
 `;
 
 const HeroTitle = styled.h1`
-  font-size: 3.5rem;
+  font-size: 3.4rem;
   font-weight: 800;
-  color: ${({ theme }) => theme.colors.darkText};
-  line-height: 1.2;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   max-width: 900px;
 
-  span { color: ${({ theme }) => theme.colors.primaryGreen}; }
+  span {
+    color: ${({ theme }) => theme.colors.primaryGreen};
+  }
 
   @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    font-size: 2.5rem;
+    font-size: 2.25rem;
   }
 `;
 
-// Timeline Section
-const TimelineSection = styled.section`
-  max-width: 1200px;
+const FoundationSection = styled.section`
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 2rem 4rem 6rem;
+  padding: 2rem 4rem 4rem;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 3rem;
+  align-items: center;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    grid-template-columns: 1fr;
+    padding: 1.5rem 2rem 3rem;
+  }
+`;
+
+const AccentBlock = styled.div`
+  border-left: 3px solid ${({ theme }) => theme.colors.primaryGreen};
+  padding-left: 1.5rem;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: ${({ theme }) => theme.colors.primaryGreen};
+  }
+
+  h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-size: 1.02rem;
+    line-height: 1.75;
+    color: ${({ theme }) => theme.colors.grayText};
+  }
+`;
+
+const MediaCard = styled.div`
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.1);
+  aspect-ratio: 16 / 10;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+`;
+
+const PillarsSection = styled.section`
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 1rem 4rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 2.5rem;
+  align-items: start;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    grid-template-columns: 1fr;
+    padding: 1rem 2rem 3rem;
+  }
+`;
+
+const Pillar = styled.div`
+  h3 {
+    font-size: 1.45rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+  }
+
+  .sub {
+    color: ${({ theme }) => theme.colors.primaryGreen};
+    font-weight: 600;
+    margin-bottom: 0.9rem;
+    font-size: 0.98rem;
+  }
+
+  p {
+    color: ${({ theme }) => theme.colors.grayText};
+    line-height: 1.7;
+    font-size: 0.98rem;
+  }
+`;
+
+const StatBox = styled.div`
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 1.75rem 2.25rem;
+  text-align: center;
+  min-width: 190px;
+
+  .value {
+    font-size: 2.75rem;
+    font-weight: 800;
+    color: ${({ theme }) => theme.colors.primaryGreen};
+    line-height: 1.1;
+  }
+
+  .label {
+    margin-top: 0.4rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: ${({ theme }) => theme.colors.grayText};
+  }
+`;
+
+const ServicesBlock = styled.section`
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 2rem 4rem 4rem;
 
   @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
     padding: 2rem;
   }
 `;
 
-const TimelineItem = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 4rem;
-  margin-bottom: 5rem;
+const SectionHeading = styled.h2`
+  font-size: 2.1rem;
+  font-weight: 800;
+  margin-bottom: 0.6rem;
 
-  &:last-child { margin-bottom: 0; }
+  span {
+    color: ${({ theme }) => theme.colors.primaryGreen};
+  }
+`;
+
+const SectionSub = styled.p`
+  color: ${({ theme }) => theme.colors.grayText};
+  margin-bottom: 2.2rem;
+  font-size: 1.03rem;
+`;
+
+const ServiceGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
 
   @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    flex-direction: column-reverse;
-    gap: 2rem;
-    margin-bottom: 4rem;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    grid-template-columns: 1fr;
   }
 `;
 
-const TimelineLeft = styled.div`
-  flex: 1;
-  position: relative;
-  padding-left: 2.5rem;
-  border-left: 4px solid ${({ theme }) => theme.colors.primaryGreen};
+const Card = styled.div`
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.75rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 
-  &::before {
-    content: '';
-    position: absolute;
-    top: 8px;
-    left: -10px;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: ${({ theme }) => theme.colors.primaryGreen};
+  &:hover {
+    transform: translateY(-4px);
+    border-color: ${({ theme }) => theme.colors.primaryGreen};
   }
 
-  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    border-left: none;
-    padding-left: 0;
-    &::before { display: none; }
+  h3 {
+    font-size: 1.18rem;
+    font-weight: 700;
+    margin-bottom: 0.65rem;
+  }
+
+  p {
+    color: ${({ theme }) => theme.colors.grayText};
+    line-height: 1.65;
+    font-size: 0.95rem;
   }
 `;
 
-const TimelineRight = styled.div`
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-`;
-
-const ImageBox = styled.div`
-  width: 100%;
-  max-width: 500px;
-  height: 350px;
-  border-radius: 20px;
+const StackBand = styled.section`
+  background: #f8fafc;
+  padding: 3.5rem 0;
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+`;
 
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-  }
+const StackInner = styled.div`
+  max-width: 1160px;
+  margin: 0 auto 1.75rem;
+  padding: 0 4rem;
 
-  &:hover img {
-    transform: scale(1.05);
-  }
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    height: 220px;
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    padding: 0 2rem;
   }
 `;
 
-const StatGraphic = styled.div`
-  position: relative;
-  width: 300px;
-  height: 300px;
-  background: ${({ theme }) => theme.colors.primaryGreen};
-  border-radius: 50% 50% 50% 0;
+const MarqueeTrack = styled.div`
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  box-shadow: 0 10px 30px rgba(0, 168, 107, 0.3);
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    width: 200px;
-    height: 200px;
-  }
+  gap: 0.9rem;
+  width: max-content;
+  animation: ${marquee} 28s linear infinite;
 `;
 
-const BigNumber = styled.div`
-  font-size: 4.5rem; 
-  font-weight: 800; 
-  line-height: 1;
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) { font-size: 3.5rem; }
+const Pill = styled.span`
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  white-space: nowrap;
 `;
 
-const BigLabel = styled.div`
-  font-size: 1.2rem; 
-  font-weight: 500; 
-  margin-top: 0.5rem;
-`;
-
-// CTA Section
 const CTASection = styled.section`
-  background: ${({ theme }) => theme.colors.primaryGreen};
-  padding: 6rem 4rem;
-  text-align: center;
-  color: white;
-  position: relative;
-  overflow: hidden;
-  margin-top: 4rem;
+  max-width: 1160px;
+  margin: 4rem auto;
+  padding: 3rem 4rem;
+  background: #0b132b;
+  border-radius: 24px;
+  color: #ffffff;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 2.5rem;
+  align-items: center;
 
-  &::before {
-    content: '';
-    position: absolute;
-    bottom: -50%; left: -10%; width: 120%; height: 100%;
-    background: ${({ theme }) => theme.colors.darkText};
-    border-radius: 50% 50% 0 0; opacity: 0.1;
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    grid-template-columns: 1fr;
+    margin: 3rem 2rem;
+    padding: 2.25rem;
   }
 
-  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) { padding: 4rem 2rem; }
+  h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+
+    span {
+      color: ${({ theme }) => theme.colors.primaryGreen};
+    }
+  }
+
+  p {
+    color: #cbd5e1;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
 `;
 
-const CTATitle = styled.h2`
-  font-size: 3rem; 
-  font-weight: 700; 
-  margin-bottom: 2rem; 
-  position: relative; 
-  z-index: 1;
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) { font-size: 2.2rem; }
+const CTAButton = styled(Link)`
+  display: inline-block;
+  background: ${({ theme }) => theme.colors.primaryGreen};
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.9rem 1.8rem;
+  border-radius: 999px;
 `;
 
-const CTAButtonGroup = styled.div`
-  display: flex; 
-  justify-content: center; 
-  gap: 1.5rem; 
-  position: relative; 
-  z-index: 1;
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) { flex-direction: column; align-items: center; }
-`;
+const coreServices = [
+  {
+    title: 'Idea to Live App',
+    desc: 'From raw idea to Play Store & App Store launch. Planning, UI/UX, development, QA testing, and deployment for Android, iOS, and Flutter apps.'
+  },
+  {
+    title: 'Existing App Upgrade',
+    desc: 'Add new features, modernize outdated UI, optimize speed, and keep your current app compatible with the latest OS versions.'
+  },
+  {
+    title: 'Any App Bug Fixing',
+    desc: 'Fast troubleshooting for any app — we fix crashes, login failures, API errors, payment glitches, and memory leaks.'
+  },
+  {
+    title: 'UI/UX & Store Graphics',
+    desc: 'Mobile app screens, Play Store & App Store icons, feature banners, promotional graphics, and store screenshots.'
+  },
+  {
+    title: 'Play Store & App Store Launch',
+    desc: 'End-to-end store setup, ASO listing, compliance checks, versioning, and smooth release management.'
+  },
+  {
+    title: 'Lifetime Bug Support',
+    desc: 'Ongoing reliability backing for the apps we build and fix — whenever a bug appears, we step in to resolve it.'
+  }
+];
 
-const ButtonPrimary = styled.a`
-  background: ${({ theme }) => theme.colors.darkText}; 
-  color: white; 
-  padding: 1rem 2.5rem;
-  border-radius: 50px; 
-  font-weight: 600; 
-  text-decoration: none; 
-  transition: transform 0.3s;
-  &:hover { transform: translateY(-3px); }
-`;
-
-const ButtonOutline = styled.a`
-  background: transparent; 
-  color: white; 
-  padding: 1rem 2.5rem; 
-  border-radius: 50px;
-  font-weight: 600; 
-  border: 2px solid white; 
-  text-decoration: none; 
-  transition: background 0.3s;
-  &:hover { background: rgba(255,255,255,0.1); }
-`;
+const stackItems = [
+  'Flutter', 'Dart', 'React Native', 'Kotlin', 'Swift', 'Firebase',
+  'Figma', 'Node.js', 'Python', 'FastAPI', 'PostgreSQL', 'REST API',
+  'Git', 'GitHub', 'TypeScript', 'Play Console', 'App Store Connect'
+];
 
 const About = () => {
+  const repeatedStack = [...stackItems, ...stackItems];
+
   return (
     <PageContainer>
       <HeroSection>
-        <SmallLabel>About Badri Innovation Lab</SmallLabel>
-        <HeroTitle>We are a team of passionate <span>engineers</span> and <span>designers</span> building the future.</HeroTitle>
+        <Eyebrow>About Badri Innovation Lab — App-Only Studio</Eyebrow>
+        <HeroTitle>
+          From <span>idea to live</span>
+          <br />
+          apps built to last.
+        </HeroTitle>
       </HeroSection>
 
-      <TimelineSection>
-        {/* Step 1 */}
-        <TimelineItem>
-          <TimelineLeft>
-            <h2 style={{ fontSize: '2.2rem', color: '#0B132B' }}>Innovation is our foundation.</h2>
-            <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#64748B' }}>
-              Badri Innovation Lab is a modern software development company specializing in custom mobile app development, website development, and UI/UX design. We focus on delivering digital products that are not only beautiful but also highly functional and scalable.
-            </p>
-          </TimelineLeft>
-          <TimelineRight>
-            <ImageBox>
-              <img 
-                src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=800&q=80" 
-                alt="Product UI/UX Design" 
-              />
-            </ImageBox>
-          </TimelineRight>
-        </TimelineItem>
+      <FoundationSection>
+        <AccentBlock>
+          <h2>Innovation is our foundation.</h2>
+          <p>
+            Badri Innovation Lab is an app-focused engineering studio built for new app launches,
+            existing app upgrades, any-app bug fixes, store graphics, and lifetime bug support.
+            We focus exclusively on applications so your product ships fast and stays reliable.
+          </p>
+        </AccentBlock>
 
-        {/* Step 2 */}
-        <TimelineItem>
-          <TimelineLeft>
-            <h2 style={{ fontSize: '2.2rem', color: '#0B132B' }}>Full-stack solutions for your business.</h2>
-            <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#64748B' }}>
-              From web application development to robust e-commerce solutions, we provide end-to-end services tailored to your unique requirements. Our team ensures your business runs smoothly with our dedicated maintenance & support.
-            </p>
-          </TimelineLeft>
-          <TimelineRight>
-            <ImageBox>
-              <img 
-                src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" 
-                alt="Software Coding and Engineering" 
-              />
-            </ImageBox>
-          </TimelineRight>
-        </TimelineItem>
+        <MediaCard>
+          <img
+            src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1000&q=80"
+            alt="Mobile App Development Studio"
+          />
+        </MediaCard>
+      </FoundationSection>
 
-        {/* Step 3 - Stat Graphic */}
-        <TimelineItem>
-          <TimelineLeft>
-            <h2 style={{ fontSize: '2.2rem', color: '#0B132B' }}>Trusted by startups & enterprises.</h2>
-            <p style={{ fontSize: '1.1rem', lineHeight: '1.8', color: '#64748B' }}>
-              We have consistently helped businesses scale. Our commitment to quality and innovation has allowed us to achieve an outstanding 91% customer satisfaction score, maintaining long-term relationships with our clients.
-            </p>
-          </TimelineLeft>
-          <TimelineRight>
-            <StatGraphic>
-              <BigNumber>91%</BigNumber>
-              <BigLabel>Client Satisfaction</BigLabel>
-            </StatGraphic>
-          </TimelineRight>
-        </TimelineItem>
-      </TimelineSection>
+      <PillarsSection>
+        <Pillar>
+          <h3>App UI/UX &amp; Architecture</h3>
+          <div className="sub">Built for mobile &amp; cross-platform scale.</div>
+          <p>
+            From Flutter and native builds to backend APIs and release pipelines, we deliver
+            clean interfaces and dependable engineering tailored to your app goals.
+          </p>
+        </Pillar>
 
-      {/* CTA */}
+        <Pillar>
+          <h3>Bug Fixing &amp; Reliability</h3>
+          <div className="sub">Trusted for upgrades &amp; ongoing care.</div>
+          <p>
+            We help founders and teams resolve crashes, auth issues, API failures, and store
+            rejections — backed by long-term maintenance and lifetime bug support.
+          </p>
+        </Pillar>
+
+        <StatBox>
+          <div className="value">91%</div>
+          <div className="label">Client Satisfaction</div>
+        </StatBox>
+      </PillarsSection>
+
+      <ServicesBlock>
+        <SectionHeading>
+          Core <span>App Services</span>
+        </SectionHeading>
+        <SectionSub>
+          Every service is structured around launching, upgrading, fixing, and supporting apps.
+        </SectionSub>
+
+        <ServiceGrid>
+          {coreServices.map((item) => (
+            <Card key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </Card>
+          ))}
+        </ServiceGrid>
+      </ServicesBlock>
+
+      <StackBand>
+        <StackInner>
+          <SectionHeading>
+            Built for the <span>app stack</span> you ship on.
+          </SectionHeading>
+          <SectionSub style={{ marginBottom: 0 }}>
+            Modern frameworks, APIs, design tools, and store pipelines.
+          </SectionSub>
+        </StackInner>
+
+        <MarqueeTrack>
+          {repeatedStack.map((tech, idx) => (
+            <Pill key={`${tech}-${idx}`}>{tech}</Pill>
+          ))}
+        </MarqueeTrack>
+      </StackBand>
+
       <CTASection>
-        <CTATitle>Ready to start your <br /> next big idea?</CTATitle>
-        <CTAButtonGroup>
-          <ButtonPrimary href="/contact">Talk to Sales</ButtonPrimary>
-          <ButtonOutline href="/work">Explore Our Work</ButtonOutline>
-        </CTAButtonGroup>
+        <div>
+          <h2>
+            Ready to launch or fix your <span>app</span>?
+          </h2>
+          <p>
+            Share your idea, existing project, or bug report and get a clear action plan.
+          </p>
+          <CTAButton to="/contact">Start Your App Project</CTAButton>
+        </div>
+
+        <MediaCard>
+          <img
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80"
+            alt="App Engineering Team"
+          />
+        </MediaCard>
       </CTASection>
     </PageContainer>
   );
