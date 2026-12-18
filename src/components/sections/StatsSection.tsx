@@ -82,7 +82,7 @@ const StatLabel = styled.p`
 
 const StatsSection = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const [projects, setProjects] = useState(0);
+  const [appsDelivered, setAppsDelivered] = useState(0);
   const [satisfaction, setSatisfaction] = useState(0);
   const domRef = useRef<HTMLDivElement>(null);
 
@@ -101,15 +101,15 @@ const StatsSection = () => {
 
   useEffect(() => {
     if (isVisible) {
-      const projectInterval = setInterval(() => {
-        setProjects((prev) => {
-          if (prev >= 1250) {
-            clearInterval(projectInterval);
-            return 1250;
+      const appsInterval = setInterval(() => {
+        setAppsDelivered((prev) => {
+          if (prev >= 15) {
+            clearInterval(appsInterval);
+            return 15;
           }
-          return prev + 25;
+          return prev + 1;
         });
-      }, 20);
+      }, 45);
 
       const satisfactionInterval = setInterval(() => {
         setSatisfaction((prev) => {
@@ -119,10 +119,10 @@ const StatsSection = () => {
           }
           return prev + 3;
         });
-      }, 20);
+      }, 25);
 
       return () => {
-        clearInterval(projectInterval);
+        clearInterval(appsInterval);
         clearInterval(satisfactionInterval);
       };
     }
@@ -134,15 +134,15 @@ const StatsSection = () => {
         <SectionLabel>Our Excellence</SectionLabel>
         <Title>Our minimum bar for app delivery.</Title>
         <Desc>
-          From Play Store &amp; App Store launches to rapid crash recovery, we keep live apps
-          fast and backed by lifetime bug support.
+          From Play Console launches and upgrades to crash fixes, we keep builds clean and
+          backed by lifetime bug support.
         </Desc>
       </LeftText>
 
       <RightStats>
         <StatItem>
-          <StatNumber>{projects.toLocaleString()}+</StatNumber>
-          <StatLabel>Apps Built &amp; Fixed</StatLabel>
+          <StatNumber>{appsDelivered}+</StatNumber>
+          <StatLabel>Apps Delivered</StatLabel>
         </StatItem>
         <StatItem>
           <StatNumber>{satisfaction}%</StatNumber>

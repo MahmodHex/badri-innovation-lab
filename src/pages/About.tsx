@@ -311,7 +311,7 @@ const CTAButton = styled(Link)`
 const coreServices = [
   {
     title: 'Idea to Live App',
-    desc: 'From raw idea to Play Store & App Store launch. Planning, UI/UX, development, QA testing, and deployment for Android, iOS, and Flutter apps.'
+    desc: 'From raw idea to Play Store & App Store launch. Planning, UI/UX, development, QA testing, and deployment for Flutter, Android, and iOS apps.'
   },
   {
     title: 'Existing App Upgrade',
@@ -336,9 +336,9 @@ const coreServices = [
 ];
 
 const stackItems = [
-  'Flutter', 'Dart', 'React Native', 'Kotlin', 'Swift', 'Firebase',
-  'Figma', 'Node.js', 'Python', 'FastAPI', 'PostgreSQL', 'REST API',
-  'Git', 'GitHub', 'TypeScript', 'Play Console', 'App Store Connect'
+  'Flutter', 'Dart', 'Firebase', 'Figma',
+  'Node.js', 'Python', 'FastAPI', 'MySQL', 'REST API',
+  'Git', 'GitHub', 'Play Console', 'App Store Connect'
 ];
 
 const About = () => {
@@ -347,7 +347,7 @@ const About = () => {
   return (
     <PageContainer>
       <HeroSection>
-        <Eyebrow>About Badri Innovation Lab — App-Only Studio</Eyebrow>
+        <Eyebrow>About Badri Innovation Lab — Flutter &amp; App Studio</Eyebrow>
         <HeroTitle>
           From <span>idea to live</span>
           <br />
@@ -359,26 +359,27 @@ const About = () => {
         <AccentBlock>
           <h2>Innovation is our foundation.</h2>
           <p>
-            Badri Innovation Lab is an app-focused engineering studio built for new app launches,
-            existing app upgrades, any-app bug fixes, store graphics, and lifetime bug support.
-            We focus exclusively on applications so your product ships fast and stays reliable.
+            Badri Innovation Lab is a Flutter-first app engineering studio built for new app
+            launches, existing app upgrades, any-app bug fixes, store graphics, and lifetime bug
+            support. We focus exclusively on applications so your product ships fast and stays
+            reliable.
           </p>
         </AccentBlock>
 
         <MediaCard>
           <img
             src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1000&q=80"
-            alt="Mobile App Development Studio"
+            alt="Flutter Mobile App Development Studio"
           />
         </MediaCard>
       </FoundationSection>
 
       <PillarsSection>
         <Pillar>
-          <h3>App UI/UX &amp; Architecture</h3>
+          <h3>Flutter UI/UX &amp; Architecture</h3>
           <div className="sub">Built for mobile &amp; cross-platform scale.</div>
           <p>
-            From Flutter and native builds to backend APIs and release pipelines, we deliver
+            From Flutter builds to backend APIs and release pipelines, we deliver
             clean interfaces and dependable engineering tailored to your app goals.
           </p>
         </Pillar>
@@ -422,7 +423,7 @@ const About = () => {
             Built for the <span>app stack</span> you ship on.
           </SectionHeading>
           <SectionSub style={{ marginBottom: 0 }}>
-            Modern frameworks, APIs, design tools, and store pipelines.
+            Flutter-focused frameworks, APIs, design tools, and store pipelines.
           </SectionSub>
         </StackInner>
 

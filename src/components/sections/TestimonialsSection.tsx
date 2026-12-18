@@ -51,7 +51,7 @@ const CardInner = styled.div`
   text-align: center;
   border: 1px solid transparent;
   transition: all 0.3s ease;
-  min-height: 250px;
+  min-height: 240px;
 
   &:hover {
     border-color: ${({ theme }) => theme.colors.primaryGreen};
@@ -100,25 +100,25 @@ const TestimonialsSection = () => {
   const testimonials = [
     {
       id: 1,
-      quote: 'Badri Innovation Lab took our app idea from rough wireframes to a live Play Store launch without friction.',
+      quote: 'Smooth handover from Flutter screens to Play Console testing with quick turnaround.',
       name: 'Sarah Jenkins',
       title: 'Founder, TechCorp App'
     },
     {
       id: 2,
-      quote: 'They fixed a critical Flutter login and payment bug in hours. User retention jumped 40% right after.',
+      quote: 'Resolved our login and API error cleanly without breaking existing app flows.',
       name: 'Michael Ross',
       title: 'CTO, SwiftStart'
     },
     {
       id: 3,
-      quote: 'Crisp mobile screens, store icons, and screenshots that passed App Store review on the first try.',
+      quote: 'Store icons, screenshots, and UI polish looked cohesive and ready for release.',
       name: 'David Chen',
       title: 'Product Manager, InnovateCo'
     },
     {
       id: 4,
-      quote: 'Their lifetime bug support keeps our iOS and Android builds stable through every OS update.',
+      quote: 'Reliable follow-up on bugs after launch, which made maintenance much lighter.',
       name: 'Emily White',
       title: 'Operations Director, GlobalRetail'
     }

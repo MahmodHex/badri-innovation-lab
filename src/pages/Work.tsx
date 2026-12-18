@@ -1,247 +1,199 @@
-import { useState, type FormEvent } from 'react';
 import styled from 'styled-components';
-import { Link } from 'react-router-dom';
 
-const FooterWrapper = styled.footer`
-  background: #0b132b;
-  color: #e2e8f0;
-  padding: 4rem 4rem 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+interface AppItem {
+  id: string;
+  title: string;
+  packageName: string;
+  status: string;
+  desc: string;
+  playUrl: string;
+}
+
+const PageWrapper = styled.main`
+  min-height: 75vh;
+  padding: 4rem 4rem;
+  background: ${({ theme }) => theme.colors.lightBg};
+  color: ${({ theme }) => theme.colors.darkText};
 
   @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    padding: 3rem 2rem 1.75rem;
+    padding: 2.5rem 1.5rem;
   }
 `;
 
-const FooterGrid = styled.div`
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1.2fr;
-  gap: 3rem;
-  margin-bottom: 3rem;
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
+const HeaderBlock = styled.div`
+  max-width: 780px;
+  margin-bottom: 2.5rem;
 `;
 
-const BrandName = styled.div`
-  font-size: 1.35rem;
+const Eyebrow = styled.span`
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: ${({ theme }) => theme.colors.primaryGreen};
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 0.9rem;
+`;
+
+const Title = styled.h1`
+  font-size: 2.6rem;
   font-weight: 800;
-  color: #ffffff;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.6rem;
 
   span {
     color: ${({ theme }) => theme.colors.primaryGreen};
   }
 `;
 
-const BrandDesc = styled.p`
-  color: #94a3b8;
-  font-size: 0.95rem;
+const Subtitle = styled.p`
+  color: ${({ theme }) => theme.colors.grayText};
+  font-size: 1.05rem;
   line-height: 1.65;
-  max-width: 380px;
-  margin-bottom: 1.25rem;
 `;
 
-const SocialRow = styled.div`
-  display: flex;
-  gap: 0.65rem;
-`;
-
-const SocialLink = styled.a`
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  font-size: 0.85rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s ease, color 0.2s ease;
-
-  &:hover {
-    background: ${({ theme }) => theme.colors.primaryGreen};
-    color: #ffffff;
-  }
-`;
-
-const ColumnTitle = styled.h3`
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #ffffff;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 1rem;
-`;
-
-const LinksList = styled.ul`
-  list-style: none;
-  padding: 0;
-  margin: 0;
+const Grid = styled.div`
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem 1.25rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
 
-  a {
-    color: #cbd5e1;
-    font-size: 0.92rem;
-    transition: color 0.2s ease;
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-    &:hover {
-      color: ${({ theme }) => theme.colors.primaryGreen};
-    }
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    grid-template-columns: 1fr;
   }
 `;
 
-const NewsletterText = styled.p`
-  color: #94a3b8;
-  font-size: 0.92rem;
-  line-height: 1.6;
-  margin-bottom: 1rem;
-`;
-
-const FormRow = styled.form`
+const Card = styled.article`
+  background: ${({ theme }) => theme.colors.white};
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 1.75rem;
   display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-`;
-
-const EmailInput = styled.input`
-  flex: 1 1 200px;
-  padding: 0.75rem 1rem;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
-  font-size: 0.92rem;
-  outline: none;
-
-  &::placeholder {
-    color: #94a3b8;
-  }
-
-  &:focus {
-    border-color: ${({ theme }) => theme.colors.primaryGreen};
-  }
-`;
-
-const SubmitButton = styled.button`
-  padding: 0.75rem 1.25rem;
-  border-radius: 10px;
-  border: none;
-  background: ${({ theme }) => theme.colors.primaryGreen};
-  color: #ffffff;
-  font-weight: 700;
-  font-size: 0.92rem;
-  cursor: pointer;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
-    opacity: 0.92;
+    transform: translateY(-4px);
+    border-color: ${({ theme }) => theme.colors.primaryGreen};
+    box-shadow: 0 14px 28px rgba(0, 168, 107, 0.12);
   }
 `;
 
-const StatusMsg = styled.p`
-  margin-top: 0.6rem;
-  font-size: 0.85rem;
-  color: #4ade80;
-`;
-
-const BottomBar = styled.div`
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+const MetaRow = styled.div`
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  font-size: 0.88rem;
-  color: #94a3b8;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
 `;
 
-const Footer = () => {
-  const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
+const PackagePill = styled.span`
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #475569;
+  background: #f1f5f9;
+  padding: 0.25rem 0.65rem;
+  border-radius: 8px;
+`;
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail('');
-  };
+const StatusPill = styled.span`
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #15803d;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  padding: 0.25rem 0.65rem;
+  border-radius: 8px;
+`;
 
+const CardTitle = styled.h2`
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+`;
+
+const CardDesc = styled.p`
+  color: ${({ theme }) => theme.colors.grayText};
+  font-size: 0.95rem;
+  line-height: 1.6;
+`;
+
+const PlayLink = styled.a`
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: ${({ theme }) => theme.colors.primaryGreen};
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+`;
+
+const apps: AppItem[] = [
+  {
+    id: 'smriti-pata',
+    title: 'স্মৃতির পাতা',
+    packageName: 'com.smritirpata',
+    status: 'Open testing',
+    desc: 'Personal memory & journaling app on Google Play with active updates and bug support.',
+    playUrl: 'https://play.google.com/store/apps/details?id=com.smritirpata',
+  },
+  {
+    id: 'code-editor',
+    title: 'Code Editor . Preview .& More',
+    packageName: 'com.CodeEditor',
+    status: 'Production',
+    desc: 'Mobile code editor and live preview app in production with crash fixes and support.',
+    playUrl: 'https://play.google.com/store/apps/details?id=com.CodeEditor',
+  },
+  {
+    id: 'creator-stock',
+    title: 'Creator Stock',
+    packageName: 'com.creatorstock.app',
+    status: 'Production',
+    desc: 'Creator asset app in production with store graphics, upgrades, and lifetime bug support.',
+    playUrl: 'https://play.google.com/store/apps/details?id=com.creatorstock.app',
+  },
+];
+
+const Work = () => {
   return (
-    <FooterWrapper>
-      <FooterGrid>
-        <div>
-          <BrandName>
-            Badri Innovation <span>Lab</span>
-          </BrandName>
-          <BrandDesc>
-            100% app-focused studio for launches, upgrades, bug fixes, store graphics, and
-            lifetime bug support.
-          </BrandDesc>
-          <SocialRow>
-            <SocialLink href="https://linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-              in
-            </SocialLink>
-            <SocialLink href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook">
-              f
-            </SocialLink>
-            <SocialLink href="https://x.com" target="_blank" rel="noreferrer" aria-label="X">
-              x
-            </SocialLink>
-            <SocialLink href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
-              ig
-            </SocialLink>
-          </SocialRow>
-        </div>
+    <PageWrapper>
+      <HeaderBlock>
+        <Eyebrow>Google Play Console • Badri Innovation Lab</Eyebrow>
+        <Title>
+          Our <span>Apps</span>.
+        </Title>
+        <Subtitle>
+          Live and testing apps from our Play Console lineup — launches, upgrades, bug fixes, store
+          graphics, and lifetime bug support.
+        </Subtitle>
+      </HeaderBlock>
 
-        <div>
-          <ColumnTitle>Quick Links</ColumnTitle>
-          <LinksList>
-            <li><Link to="/services">Services</Link></li>
-            <li><Link to="/products">Our Apps</Link></li>
-            <li><Link to="/work">Our Work</Link></li>
-            <li><Link to="/blog">Blog</Link></li>
-            <li><Link to="/contact">Support</Link></li>
-            <li><Link to="/contact">Contact Us</Link></li>
-            <li><Link to="/privacy-policy">Privacy Policy</Link></li>
-            <li><Link to="/terms">Terms of Service</Link></li>
-          </LinksList>
-        </div>
-
-        <div>
-          <ColumnTitle>Get app notes from the lab</ColumnTitle>
-          <NewsletterText>
-            Subscribe for mobile engineering, store launches, and bug-fix guides.
-          </NewsletterText>
-          <FormRow onSubmit={handleSubmit}>
-            <EmailInput
-              type="email"
-              required
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                if (subscribed) setSubscribed(false);
-              }}
-              placeholder="name@email.com"
-              aria-label="Email address"
-            />
-            <SubmitButton type="submit">Subscribe</SubmitButton>
-          </FormRow>
-          {subscribed && <StatusMsg>Subscribed — thanks for joining the lab notes.</StatusMsg>}
-        </div>
-      </FooterGrid>
-
-      <BottomBar>
-        <span>© 2026 Badri Innovation Lab. All rights reserved.</span>
-        <span>Android • Play Console • Lifetime Bug Support</span>
-      </BottomBar>
-    </FooterWrapper>
+      <Grid>
+        {apps.map((app) => (
+          <Card key={app.id}>
+            <div>
+              <MetaRow>
+                <PackagePill>{app.packageName}</PackagePill>
+                <StatusPill>{app.status}</StatusPill>
+              </MetaRow>
+              <CardTitle>{app.title}</CardTitle>
+              <CardDesc>{app.desc}</CardDesc>
+            </div>
+            <PlayLink href={app.playUrl} target="_blank" rel="noopener noreferrer">
+              View on Play Store →
+            </PlayLink>
+          </Card>
+        ))}
+      </Grid>
+    </PageWrapper>
   );
 };
 
-export default Footer;
+export default Work;
