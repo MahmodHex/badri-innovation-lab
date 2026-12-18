@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 
@@ -70,10 +69,10 @@ const Header = () => {
   return (
     <HeaderContainer>
       <Logo to="/">Badri Innovation Lab</Logo>
-      
+
       <NavLinks>
         <NavItem to="/services">Services</NavItem>
-        <NavItem to="/products">Our Products</NavItem>
+        <NavItem to="/products">Our Apps</NavItem>
         <BoldNavItem to="/work">Our Work</BoldNavItem>
         <NavItem to="/about">About</NavItem>
         <BoldNavItem to="/contact">Contact Us</BoldNavItem>
@@ -86,4 +85,3 @@ const Header = () => {
 };
 
 export default Header;
-

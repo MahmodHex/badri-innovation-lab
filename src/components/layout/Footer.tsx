@@ -141,7 +141,7 @@ const SubscribeBtn = styled.button`
 const StatusMsg = styled.div<{ $success: boolean }>`
   font-size: 0.9rem;
   margin-top: 0.5rem;
-  color: ${({ $success }) => $success ? '#00A86B' : '#ff6b6b'};
+  color: ${({ $success }) => ($success ? '#00A86B' : '#ff6b6b')};
 `;
 
 const Copyright = styled.div`
@@ -153,7 +153,7 @@ const Copyright = styled.div`
 const Footer = () => {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState<{ type: 'success' | 'error', message: string } | null>(null);
+  const [status, setStatus] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -161,10 +161,10 @@ const Footer = () => {
     setStatus(null);
 
     try {
-      // 🟢 আপনার Google Apps Script ওয়েব অ্যাপ লিংক এখানে বসান (Contact ফর্মের মতো একই লিংকও হতে পারে)
-      const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzFLmwqU_G4QCWlfxLy1CP3_uAyql5iuPu_8pL1Vnyo-OHQpfdwyfEiB4h5CWSNrveD/exec';
+      const GOOGLE_SCRIPT_URL =
+        'https://script.google.com/macros/s/AKfycbzFLmwqU_G4QCWlfxLy1CP3_uAyql5iuPu_8pL1Vnyo-OHQpfdwyfEiB4h5CWSNrveD/exec';
 
-            await fetch(GOOGLE_SCRIPT_URL, {
+      await fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'application/json' },
@@ -173,7 +173,7 @@ const Footer = () => {
 
       setStatus({ type: 'success', message: 'Successfully subscribed to our newsletter!' });
       setEmail('');
-    } catch (error) {
+    } catch {
       setStatus({ type: 'error', message: 'Network error. Please try again.' });
     } finally {
       setLoading(false);
@@ -186,7 +186,7 @@ const Footer = () => {
         <Column>
           <LogoText to="/">Badri Innovation Lab</LogoText>
           <FooterDesc>
-            Innovate. Build. Scale. We build production-ready digital products for modern businesses.
+            100% app-focused studio for launches, upgrades, bug fixes, store graphics, and lifetime bug support.
           </FooterDesc>
           <SocialIcons>
             <SocialIcon href="#">in</SocialIcon>
@@ -199,7 +199,7 @@ const Footer = () => {
         <Column>
           <ColumnTitle>Quick Links</ColumnTitle>
           <FooterLink to="/services">Services</FooterLink>
-          <FooterLink to="/products">Our Products</FooterLink>
+          <FooterLink to="/products">Our Apps</FooterLink>
           <FooterLink to="/work">Our Work</FooterLink>
           <FooterLink to="/blog">Blog</FooterLink>
         </Column>
@@ -212,12 +212,12 @@ const Footer = () => {
         </Column>
 
         <Column>
-          <ColumnTitle>Get insights from the experts</ColumnTitle>
-          <FooterDesc>Subscribe to our newsletter for the latest tech trends.</FooterDesc>
+          <ColumnTitle>Get app notes from the lab</ColumnTitle>
+          <FooterDesc>Subscribe for mobile engineering, store launches, and bug-fix guides.</FooterDesc>
           <NewsletterForm onSubmit={handleSubmit}>
-            <Input 
-              type="email" 
-              placeholder="name@email.com" 
+            <Input
+              type="email"
+              placeholder="name@email.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -237,5 +237,3 @@ const Footer = () => {
 };
 
 export default Footer;
-
-

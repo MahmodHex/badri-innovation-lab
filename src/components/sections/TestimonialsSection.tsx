@@ -1,5 +1,4 @@
 import styled from 'styled-components';
-// 'react-slick' এবং এর CSS সরাসরি ইম্পোর্ট করলে এই Error হয়। তাই আমি শুধু রিয়্যাক্ট হুক ব্যবহার করে একটি কাস্টম স্লাইডার বানিয়ে ফেলেছি।
 import { useState, useEffect } from 'react';
 
 const SectionContainer = styled.section`
@@ -89,7 +88,7 @@ const Dot = styled.button<{ $active: boolean }>`
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: ${({ $active, theme }) => $active ? theme.colors.primaryGreen : '#ddd'};
+  background: ${({ $active, theme }) => ($active ? theme.colors.primaryGreen : '#ddd')};
   border: none;
   cursor: pointer;
   transition: background 0.3s;
@@ -101,31 +100,30 @@ const TestimonialsSection = () => {
   const testimonials = [
     {
       id: 1,
-      quote: "Badri Innovation Lab transformed our outdated system into a modern, fast web app. Their team is incredibly professional and responsive.",
-      name: "Sarah Jenkins",
-      title: "CEO, TechCorp"
+      quote: 'Badri Innovation Lab took our app idea from rough wireframes to a live Play Store launch without friction.',
+      name: 'Sarah Jenkins',
+      title: 'Founder, TechCorp App'
     },
     {
       id: 2,
-      quote: "The mobile app they built for us was flawless. Our user engagement skyrocketed by 40% within the first month. Highly recommended!",
-      name: "Michael Ross",
-      title: "CTO, SwiftStart"
+      quote: 'They fixed a critical Flutter login and payment bug in hours. User retention jumped 40% right after.',
+      name: 'Michael Ross',
+      title: 'CTO, SwiftStart'
     },
     {
       id: 3,
-      quote: "They took our complex requirements and designed an absolutely stunning UI/UX. Our clients love the new look and feel.",
-      name: "David Chen",
-      title: "Product Manager, InnovateCo"
+      quote: 'Crisp mobile screens, store icons, and screenshots that passed App Store review on the first try.',
+      name: 'David Chen',
+      title: 'Product Manager, InnovateCo'
     },
     {
       id: 4,
-      quote: "Their maintenance and support team is top-notch. We have never had any downtime since they took over our system.",
-      name: "Emily White",
-      title: "Operations Director, GlobalRetail"
+      quote: 'Their lifetime bug support keeps our iOS and Android builds stable through every OS update.',
+      name: 'Emily White',
+      title: 'Operations Director, GlobalRetail'
     }
   ];
 
-  // Auto Play Logic
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentIndex((prevIndex) => (prevIndex + 1) % testimonials.length);
@@ -137,7 +135,7 @@ const TestimonialsSection = () => {
   return (
     <SectionContainer>
       <SectionTitle>
-        What our <span>clients</span> say.
+        What our <span>app clients</span> say.
       </SectionTitle>
 
       <CarouselContainer>
@@ -145,7 +143,7 @@ const TestimonialsSection = () => {
           {testimonials.map((item) => (
             <TestimonialCard key={item.id}>
               <CardInner>
-                <Quote>"{item.quote}"</Quote>
+                <Quote>&ldquo;{item.quote}&rdquo;</Quote>
                 <ClientName>{item.name}</ClientName>
                 <ClientTitle>{item.title}</ClientTitle>
               </CardInner>
@@ -156,9 +154,9 @@ const TestimonialsSection = () => {
 
       <DotContainer>
         {testimonials.map((_, index) => (
-          <Dot 
-            key={index} 
-            $active={index === currentIndex} 
+          <Dot
+            key={index}
+            $active={index === currentIndex}
             onClick={() => setCurrentIndex(index)}
           />
         ))}
@@ -168,4 +166,3 @@ const TestimonialsSection = () => {
 };
 
 export default TestimonialsSection;
-

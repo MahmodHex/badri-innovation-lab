@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 
-// --- STYLES ---
 const SectionContainer = styled.section`
   padding: 5rem 4rem;
   background: ${({ theme }) => theme.colors.white};
@@ -64,7 +63,6 @@ const Grid = styled.div`
   }
 `;
 
-// ব্যাকগ্রাউন্ড ইমেজ ও রিচ টেক্সচার যুক্ত কার্ড
 const ServiceCard = styled.div<{ $bgImg: string }>`
   position: relative;
   padding: 2.5rem 2rem;
@@ -143,56 +141,55 @@ const Tag = styled.span`
   box-shadow: 0 2px 6px rgba(0,0,0,0.02);
 `;
 
-// --- COMPONENT ---
 const ServicesSection = () => {
   const services = [
     {
       id: 1,
-      icon: <i className="fa-solid fa-laptop-code"></i>,
-      title: 'Software Development',
-      desc: 'Build modern, scalable custom software solutions tailored to your business needs.',
-      tags: ['Web', 'Desktop', 'API'],
-      bgImg: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=80',
-    },
-    {
-      id: 2,
-      icon: <i className="fa-solid fa-mobile-screen-button"></i>,
-      title: 'Mobile App Development',
-      desc: 'Launch iOS and Android apps with smooth performance and intuitive user experiences.',
-      tags: ['Flutter', 'iOS', 'Android'],
+      icon: <i className="fa-solid fa-rocket"></i>,
+      title: 'Idea to Live App',
+      desc: 'Planning, UI/UX, development, QA, and launch for Android, iOS, and Flutter apps.',
+      tags: ['Flutter', 'Android', 'iOS'],
       bgImg: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=700&q=80',
     },
     {
+      id: 2,
+      icon: <i className="fa-solid fa-arrow-up-right-dots"></i>,
+      title: 'Existing App Upgrade',
+      desc: 'New features, UI modernization, speed optimization, and OS compatibility updates.',
+      tags: ['Upgrades', 'Speed', 'OS Ready'],
+      bgImg: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=700&q=80',
+    },
+    {
       id: 3,
-      icon: <i className="fa-solid fa-globe"></i>,
-      title: 'Website Development',
-      desc: 'Create high-performance, SEO-optimized websites that convert visitors into customers.',
-      tags: ['React', 'Node.js', 'HTML/CSS'],
-      bgImg: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80',
+      icon: <i className="fa-solid fa-bug-slash"></i>,
+      title: 'Any App Bug Fixing',
+      desc: 'Fast repair for crashes, login failures, broken APIs, payment glitches, and leaks.',
+      tags: ['Crashes', 'APIs', 'Payments'],
+      bgImg: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=80',
     },
     {
       id: 4,
       icon: <i className="fa-solid fa-pen-ruler"></i>,
-      title: 'UI/UX Design',
-      desc: 'Design modern, user-centric interfaces that are accessible and visually stunning.',
-      tags: ['Figma', 'Prototyping', 'Research'],
+      title: 'UI/UX & Store Graphics',
+      desc: 'App screens, Play Store & App Store icons, feature banners, and store screenshots.',
+      tags: ['Figma', 'Icons', 'Screenshots'],
       bgImg: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=700&q=80',
     },
     {
       id: 5,
-      icon: <i className="fa-solid fa-cart-shopping"></i>,
-      title: 'E-commerce Solutions',
-      desc: 'Build robust online stores with secure payment gateways and seamless inventory management.',
-      tags: ['Shopify', 'WooCommerce', 'Payment'],
-      bgImg: 'https://images.unsplash.com/photo-1556742049-0a67e5572240?auto=format&fit=crop&w=700&q=80',
+      icon: <i className="fa-solid fa-store"></i>,
+      title: 'Play Store & App Store Launch',
+      desc: 'End-to-end store setup, ASO listing, compliance checks, versioning, and release.',
+      tags: ['Play Console', 'App Store', 'ASO'],
+      bgImg: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80',
     },
     {
       id: 6,
-      icon: <i className="fa-solid fa-screwdriver-wrench"></i>,
-      title: 'Maintenance & Support',
-      desc: 'Keep your software running smoothly with 24/7 monitoring and continuous optimization.',
-      tags: ['Monitoring', 'Updates', 'Security'],
-      bgImg: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=80',
+      icon: <i className="fa-solid fa-shield-halved"></i>,
+      title: 'Lifetime Bug Support',
+      desc: 'Ongoing reliability backing for apps we build and fix — whenever bugs appear, we resolve them.',
+      tags: ['Monitoring', 'Patches', 'Support'],
+      bgImg: 'https://images.unsplash.com/photo-1556742049-0a67e5572240?auto=format&fit=crop&w=700&q=80',
     },
   ];
 
@@ -200,7 +197,7 @@ const ServicesSection = () => {
     <SectionContainer>
       <SectionHeader>
         <Title>
-          What we <span>build</span> for you.
+          What we <span>build &amp; fix</span> for your app.
         </Title>
         <ViewAllLink to="/services">View All Services →</ViewAllLink>
       </SectionHeader>

@@ -37,7 +37,7 @@ const Headline = styled.h1`
 `;
 
 const RotatingTextWrapper = styled.div`
-  height: 100px; 
+  height: 100px;
   margin-top: 0.5rem;
   margin-bottom: 1.5rem;
 
@@ -59,7 +59,7 @@ const RotatingText = styled.span`
   }
 
   @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    font-size: 1.6rem; 
+    font-size: 1.6rem;
   }
 `;
 
@@ -115,11 +115,11 @@ const VideoContainer = styled.div`
 
 const HeroSection = () => {
   const phrases = [
-    "Vetted AI & Software Engineers.",
-    "Custom Mobile App Developers.",
-    "Modern Web Application Builders.",
-    "Enterprise E-commerce Solutions.",
-    "Expert UI/UX Designers."
+    'Idea to Live App Studio.',
+    'Existing App Upgrade Experts.',
+    'Any App Bug Fixing Specialists.',
+    'UI/UX & Store Graphics Team.',
+    'Lifetime Bug Support Backing.'
   ];
 
   const [currentPhraseIndex, setCurrentPhraseIndex] = useState(0);
@@ -136,9 +136,9 @@ const HeroSection = () => {
     <HeroContainer>
       <LeftContent>
         <Headline>
-          Accelerate Your Digital Roadmap With Badri Innovation Lab.
+          Launch, Upgrade &amp; Fix Your App With Badri Innovation Lab.
         </Headline>
-        
+
         <RotatingTextWrapper>
           <RotatingText key={currentPhraseIndex}>
             {phrases[currentPhraseIndex]}
@@ -146,7 +146,8 @@ const HeroSection = () => {
         </RotatingTextWrapper>
 
         <SubText>
-          We deliver high-quality, production-ready digital products that scale your business globally.
+          100% app-focused engineering for Android, iOS, and Flutter — from raw idea to store
+          launch, upgrades, bug fixes, and lifetime bug support.
         </SubText>
 
         <StyledCTA to="/contact">Schedule a Call</StyledCTA>
@@ -165,4 +166,3 @@ const HeroSection = () => {
 };
 
 export default HeroSection;
-

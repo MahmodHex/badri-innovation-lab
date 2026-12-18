@@ -171,7 +171,6 @@ const ReadAction = styled.span`
   color: #00A86B;
 `;
 
-/* ===== Pop-up Modal Styles ===== */
 const ModalOverlay = styled.div`
   position: fixed;
   inset: 0;
@@ -299,73 +298,73 @@ const BlogSection = () => {
     {
       id: 1,
       image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80',
-      category: 'Software Engineering',
-      title: 'Software Development Trends in 2026',
-      desc: 'Explore the latest tools, frameworks, and best practices shaping the future of software engineering.',
+      category: 'Flutter & Mobile',
+      title: 'Shipping Flutter Apps Faster in 2026',
+      desc: 'Architecture patterns, state management, and release checklists for Android and iOS teams.',
       author: 'Badri Team',
       date: 'Jul 30, 2026',
       readTime: '6 min read',
       content: {
-        intro: 'Modern software engineering is moving towards fully distributed systems, edge runtimes, and automated cloud workflows.',
+        intro: 'Cross-platform mobile teams ship faster when UI layers, API clients, and release builds are decoupled.',
         sections: [
           {
-            heading: '1. Autonomous CI/CD and Edge Deployments',
-            body: 'Deployments are moving closer to the user with edge networks like Vercel and Cloudflare, minimizing round-trip latency to single-digit milliseconds.'
+            heading: '1. Predictable State & API Retries',
+            body: 'Centralizing token refresh, timeouts, and error mapping prevents random auth logouts in production.'
           },
           {
-            heading: '2. High-Throughput Async APIs',
-            body: 'Modern backends rely on async event-loops with Python FastAPI and Node.js microservices to serve thousands of concurrent requests effortlessly.'
+            heading: '2. Automated Store Build Checks',
+            body: 'Validating signing keys, permissions, and version codes before upload avoids Play Console rejections.'
           }
         ],
-        conclusion: 'Adopting modular architecture and automated testing pipelines is essential for building sustainable digital products.'
+        conclusion: 'Clean architecture and automated release checks keep app upgrades low-risk.'
       }
     },
     {
       id: 2,
       image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80',
-      category: 'Mobile UX',
-      title: 'Why Mobile-First Design Matters',
-      desc: 'Learn how designing for mobile first can drastically improve user engagement and conversion rates.',
+      category: 'Store Growth',
+      title: 'Why Store Graphics Lift App Installs',
+      desc: 'How icons, feature banners, and first-three screenshots improve Play Store & App Store conversion.',
       author: 'Badri Team',
       date: 'Jul 29, 2026',
       readTime: '5 min read',
       content: {
-        intro: 'Over 70% of web traffic originates from mobile devices. Structuring UI layout for handheld screens first ensures clarity and speed.',
+        intro: 'Most store visitors decide whether to install based on your icon and opening screenshots.',
         sections: [
           {
-            heading: '1. Touch Targets and Readability',
-            body: 'Designing buttons with accessible 48px touch bounding boxes avoids misclicks and provides intuitive one-hand navigation.'
+            heading: '1. High-Contrast App Icons',
+            body: 'Simple silhouettes stay legible at small launcher sizes across light and dark wallpapers.'
           },
           {
-            heading: '2. Responsive Image Scaling',
-            body: 'Delivering modern image formats like WebP with adaptive responsive breakpoints cuts data payload significantly.'
+            heading: '2. Outcome-First Screenshots',
+            body: 'Pair real app screens with short benefit captions instead of dense feature lists.'
           }
         ],
-        conclusion: 'Mobile-first design directly correlates with higher customer retention and faster load speeds across all screen sizes.'
+        conclusion: 'Strong store visuals turn organic impressions into installs without extra ad spend.'
       }
     },
     {
       id: 3,
       image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
-      category: 'Cloud & AI',
-      title: 'AI in Modern Web Applications',
-      desc: 'How artificial intelligence is being integrated into everyday web apps to automate and personalize.',
+      category: 'Bug Recovery',
+      title: 'Eliminating Production App Crashes',
+      desc: 'Practical triage steps for ANRs, memory leaks, payment errors, and broken API responses.',
       author: 'Badri Team',
       date: 'Jul 25, 2026',
       readTime: '7 min read',
       content: {
-        intro: 'Automated background tasks and intelligent data pipelines enable businesses to scale without linear resource growth.',
+        intro: 'Fast bug fixing starts with reproducible stack traces, device logs, and safe rollback builds.',
         sections: [
           {
-            heading: '1. Real-time Media Processing',
-            body: 'Extracting, converting, and indexing digital assets using asynchronous queue workers delivers instant user results.'
+            heading: '1. Isolate Main-Thread Blocks',
+            body: 'Move heavy JSON parsing and image decoding off the UI thread to stop ANRs.'
           },
           {
-            heading: '2. Continuous Monitoring',
-            body: 'Automated telemetry detects network anomalies and guarantees high uptime across client services.'
+            heading: '2. Guard Checkout & Webhook Flows',
+            body: 'Idempotency keys and clear fallback states protect users during flaky mobile networks.'
           }
         ],
-        conclusion: 'Integrating automation early in the engineering cycle creates robust, reliable, and competitive solutions.'
+        conclusion: 'Structured crash triage plus lifetime bug support protects ratings after every update.'
       }
     },
   ];
@@ -374,7 +373,7 @@ const BlogSection = () => {
     <SectionContainer>
       <SectionHeader>
         <Title>
-          Our latest <span>insights</span>.
+          Our latest <span>app insights</span>.
         </Title>
         <ViewAllLink to="/blog">Read More on Blog →</ViewAllLink>
       </SectionHeader>
@@ -402,12 +401,11 @@ const BlogSection = () => {
         ))}
       </Grid>
 
-      {/* Pop-up Modal */}
       {selectedBlog && (
         <ModalOverlay onClick={() => setSelectedBlog(null)}>
           <ModalCard onClick={(e) => e.stopPropagation()}>
             <CloseButton onClick={() => setSelectedBlog(null)}>✕</CloseButton>
-            
+
             <ModalMeta>
               <span className="cat">{selectedBlog.category}</span>
               <span>•</span>

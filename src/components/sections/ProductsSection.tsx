@@ -112,29 +112,29 @@ const ProductsSection = () => {
     {
       id: 1,
       image: 'https://images.unsplash.com/photo-1556742049-0a67e5572240?auto=format&fit=crop&w=700&q=80',
-      name: 'Badri POS Pro',
-      desc: 'A complete point-of-sale system for retail businesses with real-time analytics.',
+      name: 'Badri POS App',
+      desc: 'Mobile point-of-sale app for retail counters with offline sync and live sales tracking.',
     },
     {
       id: 2,
       image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=80',
-      name: 'Badri Inventory Hub',
-      desc: 'Cloud-based inventory management tool to track stock across multiple warehouses.',
+      name: 'Badri Stock App',
+      desc: 'Cross-platform stock and barcode management app built for multi-branch teams.',
     },
     {
       id: 3,
       image: 'https://images.unsplash.com/photo-1531746790731-6c087fecd65a?auto=format&fit=crop&w=700&q=80',
-      name: 'Badri AI Chatbot',
-      desc: 'An AI-powered customer support bot that integrates seamlessly with your website.',
+      name: 'Badri Care SDK',
+      desc: 'In-app support, crash reporting, and customer messaging SDK for iOS and Android.',
     },
   ];
 
   return (
     <SectionContainer>
       <SectionTitle>
-        Our <span>Flagship</span> Products.
+        Our <span>Flagship</span> Apps.
       </SectionTitle>
-      <SubTitle>Innovative tools we have built to solve real-world business problems.</SubTitle>
+      <SubTitle>Mobile-first application tools engineered for speed and reliability.</SubTitle>
 
       <ProductGrid>
         {products.map((product) => (

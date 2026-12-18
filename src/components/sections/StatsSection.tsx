@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 
-// --- STYLES ---
 const StatsContainer = styled.section`
   background: #0B132B;
   padding: 5rem 4rem;
@@ -81,12 +80,10 @@ const StatLabel = styled.p`
   font-weight: 500;
 `;
 
-// --- COMPONENT ---
 const StatsSection = () => {
   const [isVisible, setIsVisible] = useState(false);
-  // ✅ সঠিকভাবে 0 থেকে শুরু করার জন্য ইনিশিয়াল ভ্যালু 0 দিচ্ছি
   const [projects, setProjects] = useState(0);
-  const [sectors, setSectors] = useState(0);
+  const [satisfaction, setSatisfaction] = useState(0);
   const domRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -104,31 +101,29 @@ const StatsSection = () => {
 
   useEffect(() => {
     if (isVisible) {
-      // ✅ 0 থেকে 1250 পর্যন্ত গুনবে (আগে এটি সরাসরি 1250 দেখাচ্ছিল)
       const projectInterval = setInterval(() => {
         setProjects((prev) => {
           if (prev >= 1250) {
             clearInterval(projectInterval);
             return 1250;
           }
-          return prev + 25; // প্রতি 20ms পর 25 করে বাড়বে
+          return prev + 25;
         });
       }, 20);
 
-      // ✅ 0 থেকে 130 পর্যন্ত গুনবে
-      const sectorInterval = setInterval(() => {
-        setSectors((prev) => {
-          if (prev >= 130) {
-            clearInterval(sectorInterval);
-            return 130;
+      const satisfactionInterval = setInterval(() => {
+        setSatisfaction((prev) => {
+          if (prev >= 91) {
+            clearInterval(satisfactionInterval);
+            return 91;
           }
-          return prev + 3; // প্রতি 20ms পর 3 করে বাড়বে
+          return prev + 3;
         });
       }, 20);
 
       return () => {
         clearInterval(projectInterval);
-        clearInterval(sectorInterval);
+        clearInterval(satisfactionInterval);
       };
     }
   }, [isVisible]);
@@ -137,21 +132,21 @@ const StatsSection = () => {
     <StatsContainer ref={domRef}>
       <LeftText>
         <SectionLabel>Our Excellence</SectionLabel>
-        <Title>Our minimum bar for client delivery.</Title>
+        <Title>Our minimum bar for app delivery.</Title>
         <Desc>
-          We have delivered exceptional digital products and consistently 
-          maintained high standards of quality and innovation.
+          From Play Store &amp; App Store launches to rapid crash recovery, we keep live apps
+          fast and backed by lifetime bug support.
         </Desc>
       </LeftText>
 
       <RightStats>
         <StatItem>
           <StatNumber>{projects.toLocaleString()}+</StatNumber>
-          <StatLabel>Projects Delivered</StatLabel>
+          <StatLabel>Apps Built &amp; Fixed</StatLabel>
         </StatItem>
         <StatItem>
-          <StatNumber>{sectors}+</StatNumber>
-          <StatLabel>Industry Sectors</StatLabel>
+          <StatNumber>{satisfaction}%</StatNumber>
+          <StatLabel>Client Satisfaction</StatLabel>
         </StatItem>
       </RightStats>
     </StatsContainer>
@@ -159,4 +154,3 @@ const StatsSection = () => {
 };
 
 export default StatsSection;
-
