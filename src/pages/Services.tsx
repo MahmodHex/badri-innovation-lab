@@ -1,265 +1,288 @@
 import { Link } from 'react-router-dom';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
+
+const marquee = keyframes`
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+`;
 
 const PageContainer = styled.div`
-  width: 100%; 
+  width: 100%;
   background: ${({ theme }) => theme.colors.white};
 `;
 
-// Hero
 const HeroSection = styled.section`
-  padding: 5rem 4rem 3rem; 
-  max-width: 1400px; 
+  padding: 5rem 4rem 3rem;
+  max-width: 1200px;
   margin: 0 auto;
-  display: flex; 
-  align-items: center; 
-  justify-content: space-between; 
-  gap: 4rem;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 3rem;
+  align-items: center;
+
   @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    flex-direction: column-reverse; 
-    padding: 3rem 2rem; 
-    gap: 3rem;
+    grid-template-columns: 1fr;
+    padding: 3.5rem 2rem 2rem;
   }
 `;
-const HeroLeft = styled.div`
-  flex: 1; 
-  max-width: 600px;
-`;
+
 const SmallLabel = styled.p`
-  color: ${({ theme }) => theme.colors.grayText}; 
-  text-transform: uppercase; 
+  color: ${({ theme }) => theme.colors.primaryGreen};
+  text-transform: uppercase;
   letter-spacing: 2px;
-  font-size: 0.9rem; 
-  font-weight: 600; 
-  margin-bottom: 0.5rem;
-`;
-const HeroTitle = styled.h1`
-  font-size: 3.5rem; 
-  font-weight: 800; 
-  color: ${({ theme }) => theme.colors.darkText}; 
-  line-height: 1.1;
-  margin-bottom: 0.5rem;
-  span { color: ${({ theme }) => theme.colors.primaryGreen}; }
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) { font-size: 2.5rem; }
-`;
-const HeroSub = styled.p`
-  font-size: 1.2rem; 
-  color: ${({ theme }) => theme.colors.grayText}; 
-  margin-bottom: 2rem;
-`;
-const HeroRight = styled.div`
-  flex: 1; 
-  display: flex; 
-  justify-content: flex-end;
-`;
-const HeroImageWrap = styled.div`
-  width: 100%; 
-  max-width: 550px; 
-  height: 350px; 
-  background: ${({ theme }) => theme.colors.lightGreenAccent};
-  border-radius: 50% 0 50% 50%; 
-  display: flex; 
-  align-items: center; 
-  justify-content: center;
-  overflow: hidden; 
-  position: relative;
-  box-shadow: 0 15px 35px rgba(0, 168, 107, 0.15);
-  img { 
-    width: 100%; 
-    height: 100%; 
-    object-fit: cover; 
-  }
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) { 
-    height: 250px; 
-    border-radius: 20px; 
-  }
-`;
-
-// Services Grid
-const ServicesSection = styled.section`
-  max-width: 1400px; 
-  margin: 0 auto; 
-  padding: 2rem 4rem 5rem;
-  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) { padding: 2rem; }
-`;
-const SectionTitle = styled.h2`
-  font-size: 2.5rem; 
-  font-weight: 700; 
-  color: ${({ theme }) => theme.colors.darkText}; 
-  margin-bottom: 3rem;
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) { font-size: 2rem; }
-`;
-const Grid = styled.div`
-  display: grid; 
-  grid-template-columns: repeat(3, 1fr); 
-  gap: 1.5rem;
-  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) { grid-template-columns: repeat(2, 1fr); }
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) { grid-template-columns: 1fr; }
-`;
-const ServiceCard = styled(Link)`
-  background: white; 
-  padding: 2.2rem; 
-  border-radius: 16px; 
-  border: 1px solid #f1f5f9;
-  text-decoration: none; 
-  color: inherit; 
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-  &:hover { 
-    transform: translateY(-5px); 
-    box-shadow: 0 12px 30px rgba(0, 168, 107, 0.12); 
-    border-color: #00A86B; 
-  }
-`;
-const CardTitle = styled.h3`
-  font-size: 1.3rem; 
-  font-weight: 700; 
-  color: #0B132B; 
+  font-size: 0.85rem;
+  font-weight: 700;
   margin-bottom: 0.8rem;
-  border-bottom: 3px solid #00A86B; 
-  display: inline-block; 
-  padding-bottom: 4px;
-`;
-const CardDesc = styled.p`
-  color: #64748B; 
-  line-height: 1.6; 
-  font-size: 0.95rem;
 `;
 
-// Tech Stack
-const TechStackSection = styled.section`
-  max-width: 1400px; 
-  margin: 0 auto; 
-  padding: 3rem 4rem 5rem; 
-  text-align: center; 
+const HeroTitle = styled.h1`
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: ${({ theme }) => theme.colors.darkText};
+  line-height: 1.15;
+  margin-bottom: 1.2rem;
+
+  span { color: ${({ theme }) => theme.colors.primaryGreen}; }
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    font-size: 2.2rem;
+  }
+`;
+
+const HeroSub = styled.p`
+  font-size: 1.1rem;
+  color: ${({ theme }) => theme.colors.grayText};
+  line-height: 1.7;
+`;
+
+const HeroImageWrap = styled.div`
+  border-radius: 20px;
   overflow: hidden;
-  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) { padding: 3rem 2rem; }
-`;
-const TechTitle = styled.h2`
-  font-size: 2.2rem; 
-  font-weight: 700; 
-  color: #0B132B; 
-  margin-bottom: 0.5rem;
-  span { color: #00A86B; }
-`;
-const TechSub = styled.p`
-  color: #64748B; 
-  margin-bottom: 3rem;
-`;
-const MarqueeTrack = styled.div`
-  display: flex; 
-  gap: 3rem; 
-  white-space: nowrap; 
-  animation: scroll 25s linear infinite;
-  @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-`;
-const TechItem = styled.span`
-  font-size: 2.5rem; 
-  font-weight: 700; 
-  color: #cbd5e1; 
-  letter-spacing: 1px; 
-  transition: color 0.3s;
-  &:hover { color: #00A86B; }
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) { font-size: 2rem; }
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  height: 320px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 `;
 
-// CTA
+const ServicesSection = styled.section`
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 4rem;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    padding: 2.5rem 2rem;
+  }
+`;
+
+const SectionTitle = styled.h2`
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: ${({ theme }) => theme.colors.darkText};
+  margin-bottom: 2.5rem;
+`;
+
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8rem;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+const ServiceCard = styled(Link)`
+  display: block;
+  text-decoration: none;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 2rem;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: ${({ theme }) => theme.colors.primaryGreen};
+    box-shadow: 0 14px 30px rgba(0, 168, 107, 0.12);
+  }
+`;
+
+const CardTitle = styled.h3`
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: ${({ theme }) => theme.colors.darkText};
+  margin-bottom: 0.75rem;
+`;
+
+const CardDesc = styled.p`
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: ${({ theme }) => theme.colors.grayText};
+`;
+
+const TechStackSection = styled.section`
+  background: #f8fafc;
+  padding: 3.5rem 0;
+  margin-top: 2rem;
+`;
+
+const TechHeader = styled.div`
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 4rem;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    padding: 0 2rem;
+  }
+`;
+
+const TechTitle = styled.h2`
+  font-size: 2rem;
+  font-weight: 800;
+  color: ${({ theme }) => theme.colors.darkText};
+  span { color: ${({ theme }) => theme.colors.primaryGreen}; }
+`;
+
+const TechSub = styled.p`
+  color: ${({ theme }) => theme.colors.grayText};
+  margin-top: 0.5rem;
+`;
+
+const MarqueeTrack = styled.div`
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  animation: ${marquee} 28s linear infinite;
+`;
+
+const TechItem = styled.span`
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: ${({ theme }) => theme.colors.darkText};
+  padding: 0.65rem 1.3rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+`;
+
 const CTASection = styled.section`
-  background: #0B132B; 
-  padding: 5rem 4rem; 
-  display: flex; 
-  align-items: center; 
-  justify-content: space-between; 
-  gap: 4rem; 
-  color: white;
-  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) { 
-    flex-direction: column; 
-    text-align: center; 
-    padding: 3rem 2rem; 
-    gap: 2rem; 
+  max-width: 1200px;
+  margin: 4rem auto;
+  padding: 3rem 4rem;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2.5rem;
+  align-items: center;
+  background: #0b132b;
+  border-radius: 24px;
+  color: #ffffff;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    grid-template-columns: 1fr;
+    margin: 3rem 2rem;
+    padding: 2.5rem 2rem;
   }
 `;
-const CTALeft = styled.div`
-  flex: 1; 
-  max-width: 600px;
-`;
+
 const CTATitle = styled.h2`
-  font-size: 2.8rem; 
-  font-weight: 700; 
-  margin-bottom: 1rem; 
-  line-height: 1.2;
-  span { color: #00A86B; }
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) { font-size: 2rem; }
+  font-size: 2.3rem;
+  font-weight: 800;
+  margin-bottom: 0.8rem;
+  span { color: ${({ theme }) => theme.colors.primaryGreen}; }
 `;
+
 const CTADesc = styled.p`
-  font-size: 1.1rem; 
-  color: #a0aec0; 
-  margin-bottom: 2rem;
+  color: #cbd5e1;
+  margin-bottom: 1.5rem;
+  line-height: 1.65;
 `;
+
 const CTAButton = styled(Link)`
-  background: #00A86B; 
-  color: white; 
-  padding: 0.8rem 2rem; 
-  border-radius: 50px; 
-  font-weight: 600; 
-  text-decoration: none; 
-  transition: transform 0.3s;
-  &:hover { transform: translateY(-3px); }
+  display: inline-block;
+  background: ${({ theme }) => theme.colors.primaryGreen};
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.9rem 1.8rem;
+  border-radius: 999px;
 `;
+
 const CTAImageWrap = styled.div`
-  flex: 1; 
-  display: flex; 
-  justify-content: flex-end; 
-  height: 250px;
-  img { 
-    width: 100%; 
-    max-width: 450px; 
-    height: 100%; 
-    object-fit: cover; 
-    border-radius: 20px; 
+  border-radius: 16px;
+  overflow: hidden;
+  height: 240px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-  @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) { height: 200px; }
 `;
 
 const Services = () => {
   const serviceList = [
-    { title: 'Software Development', desc: 'Build modern, scalable custom software solutions tailored to your business needs.' },
-    { title: 'Mobile App Development', desc: 'Launch iOS and Android apps with smooth performance and intuitive user experiences.' },
-    { title: 'Website Development', desc: 'Create high-performance, SEO-optimized websites that convert visitors into customers.' },
-    { title: 'UI/UX Design', desc: 'Design modern, user-centric interfaces that are accessible and visually stunning.' },
-    { title: 'E-commerce Solutions', desc: 'Build robust online stores with secure payment gateways and seamless inventory management.' },
-    { title: 'Maintenance & Support', desc: 'Keep your software running smoothly with 24/7 monitoring and continuous optimization.' },
-    { title: 'Web Application Development', desc: 'Develop dynamic and responsive web applications optimized for performance and scalability.' },
-    { title: 'MVP Development', desc: 'Test market viability and gather feedback with the rapid development of minimal viable products.' },
-    { title: 'SaaS Development', desc: 'Deliver software applications over the internet, allowing users to access them without local installation.' },
-    { title: 'Back-End Development', desc: 'Create robust, scalable, and secure server-side logic that powers your websites and apps.' },
-    { title: 'Front-End Development', desc: 'Craft beautiful, user-friendly interfaces tailored to your brand and optimized for performance.' },
-    { title: 'Enterprise Software', desc: 'Develop scalable and robust software solutions tailored to meet the specific needs of large organizations.' },
+    {
+      title: 'Idea to Live App',
+      desc: 'From raw idea to Play Store & App Store launch. Planning, UI/UX, development, QA testing, and deployment for Android, iOS, and Flutter apps.'
+    },
+    {
+      title: 'Existing App Upgrade',
+      desc: 'Add new features, modernize outdated UI, optimize speed, and keep your current app compatible with the latest OS versions.'
+    },
+    {
+      title: 'Any App Bug Fixing',
+      desc: 'Fast troubleshooting for any app — we fix crashes, login failures, API errors, payment glitches, and memory leaks.'
+    },
+    {
+      title: 'UI/UX & Store Graphics',
+      desc: 'Mobile app screens, Play Store & App Store icons, feature banners, promotional graphics, and store screenshots.'
+    },
+    {
+      title: 'Play Store & App Store Launch',
+      desc: 'End-to-end store setup, ASO listing, compliance checks, versioning, and smooth release management.'
+    },
+    {
+      title: 'Lifetime Bug Support',
+      desc: 'Ongoing reliability backing for the apps we build and fix — whenever a bug appears, we step in to resolve it.'
+    }
   ];
 
-  const techStack = ['React', 'Node.js', 'Python', 'TypeScript', 'JavaScript', 'Flutter', 'Swift', 'Kotlin', 'Go', 'PHP', 'Laravel', 'AWS', 'MongoDB', 'PostgreSQL', 'Docker', 'Kubernetes', 'Git', 'GitHub', 'Java', 'C++'];
+  const techStack = [
+    'Flutter', 'Dart', 'React Native', 'Kotlin', 'Swift', 'Firebase',
+    'Figma', 'Node.js', 'Python', 'FastAPI', 'PostgreSQL', 'REST API',
+    'Git', 'GitHub', 'TypeScript', 'Play Console', 'App Store Connect'
+  ];
   const marqueeTechs = [...techStack, ...techStack];
 
   return (
     <PageContainer>
       <HeroSection>
-        <HeroLeft>
-          <SmallLabel>Our Solutions</SmallLabel>
-          <HeroTitle>Tap into our <span>end-to-end</span><br /> tech solutions.</HeroTitle>
-          <HeroSub>From custom mobile apps to enterprise-grade web applications, we build the future of digital business.</HeroSub>
-        </HeroLeft>
-        <HeroRight>
-          <HeroImageWrap>
-            <img 
-              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" 
-              alt="Engineering Team" 
-            />
-          </HeroImageWrap>
-        </HeroRight>
+        <div>
+          <SmallLabel>App-Only Studio</SmallLabel>
+          <HeroTitle>From <span>idea to live</span><br /> apps built to last.</HeroTitle>
+          <HeroSub>
+            We focus exclusively on applications — new app launches, existing app upgrades, any-app bug fixes, store graphics, and lifetime bug support.
+          </HeroSub>
+        </div>
+        <HeroImageWrap>
+          <img
+            src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80"
+            alt="Mobile App Development Studio"
+          />
+        </HeroImageWrap>
       </HeroSection>
 
       <ServicesSection>
-        <SectionTitle>Software Development & Design</SectionTitle>
+        <SectionTitle>Core App Services</SectionTitle>
         <Grid>
           {serviceList.map((s, idx) => (
             <ServiceCard key={idx} to="/contact">
@@ -271,25 +294,29 @@ const Services = () => {
       </ServicesSection>
 
       <TechStackSection>
-        <TechTitle>Yes, we cover the <span>tech stack</span> you rely on.</TechTitle>
-        <TechSub>Our team has expertise in over 100+ technologies and modern software tools.</TechSub>
-        <div style={{ width: '100%', overflow: 'hidden', position: 'relative', padding: '2rem 0' }}>
+        <TechHeader>
+          <TechTitle>Built for the <span>app stack</span> you ship on.</TechTitle>
+          <TechSub>Modern frameworks, APIs, design tools, and store pipelines.</TechSub>
+        </TechHeader>
+        <div style={{ width: '100%', overflow: 'hidden', padding: '2rem 0' }}>
           <MarqueeTrack>
-            {marqueeTechs.map((tech, i) => <TechItem key={i}>{tech}</TechItem>)}
+            {marqueeTechs.map((tech, i) => (
+              <TechItem key={i}>{tech}</TechItem>
+            ))}
           </MarqueeTrack>
         </div>
       </TechStackSection>
 
       <CTASection>
-        <CTALeft>
-          <CTATitle>Accelerate your tech roadmap with us.</CTATitle>
-          <CTADesc>See how we can help you build, scale, and innovate your next big platform.</CTADesc>
-          <CTAButton to="/contact">Book a Discovery Call</CTAButton>
-        </CTALeft>
+        <div>
+          <CTATitle>Ready to launch or fix your <span>app</span>?</CTATitle>
+          <CTADesc>Share your idea, existing project, or bug report and get a clear action plan.</CTADesc>
+          <CTAButton to="/contact">Start Your App Project</CTAButton>
+        </div>
         <CTAImageWrap>
-          <img 
-            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" 
-            alt="Modern Tech Office" 
+          <img
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80"
+            alt="App Engineering Team"
           />
         </CTAImageWrap>
       </CTASection>

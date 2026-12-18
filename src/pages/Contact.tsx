@@ -33,7 +33,7 @@ const Form = styled.form`
   background: ${({ theme }) => theme.colors.white};
   padding: 2.5rem;
   border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
 `;
 
 const InputGroup = styled.div`
@@ -54,11 +54,7 @@ const Input = styled.input`
   border-radius: 10px;
   font-size: 1rem;
   outline: none;
-  transition: border-color 0.3s;
-
-  &:focus {
-    border-color: ${({ theme }) => theme.colors.primaryGreen};
-  }
+  &:focus { border-color: ${({ theme }) => theme.colors.primaryGreen}; }
 `;
 
 const Select = styled.select`
@@ -67,12 +63,8 @@ const Select = styled.select`
   border-radius: 10px;
   font-size: 1rem;
   outline: none;
-  transition: border-color 0.3s;
   background: white;
-
-  &:focus {
-    border-color: ${({ theme }) => theme.colors.primaryGreen};
-  }
+  &:focus { border-color: ${({ theme }) => theme.colors.primaryGreen}; }
 `;
 
 const TextArea = styled.textarea`
@@ -83,11 +75,7 @@ const TextArea = styled.textarea`
   outline: none;
   resize: vertical;
   min-height: 120px;
-  transition: border-color 0.3s;
-
-  &:focus {
-    border-color: ${({ theme }) => theme.colors.primaryGreen};
-  }
+  &:focus { border-color: ${({ theme }) => theme.colors.primaryGreen}; }
 `;
 
 const SubmitButton = styled.button`
@@ -97,6 +85,8 @@ const SubmitButton = styled.button`
   border-radius: 50px;
   font-size: 1.1rem;
   font-weight: 600;
+  border: none;
+  cursor: pointer;
   transition: all 0.3s ease;
   margin-top: 0.5rem;
 
@@ -117,8 +107,8 @@ const StatusMessage = styled.div<{ $success: boolean }>`
   padding: 1rem;
   border-radius: 10px;
   margin-top: 1rem;
-  background: ${({ $success }) => $success ? '#E6F4EA' : '#FEE2E2'};
-  color: ${({ $success }) => $success ? '#00A86B' : '#DC2626'};
+  background: ${({ $success }) => ($success ? '#E6F4EA' : '#FEE2E2')};
+  color: ${({ $success }) => ($success ? '#00A86B' : '#DC2626')};
 `;
 
 const Contact = () => {
@@ -131,7 +121,9 @@ const Contact = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [status, setStatus] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
@@ -141,20 +133,19 @@ const Contact = () => {
     setStatus(null);
 
     try {
-      // 🟢 আপনার Google Apps Script ওয়েব অ্যাপ লিংক এখানে বসান
-      const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzFLmwqU_G4QCWlfxLy1CP3_uAyql5iuPu_8pL1Vnyo-OHQpfdwyfEiB4h5CWSNrveD/exec';
+      const GOOGLE_SCRIPT_URL =
+        'https://script.google.com/macros/s/AKfycbzFLmwqU_G4QCWlfxLy1CP3_uAyql5iuPu_8pL1Vnyo-OHQpfdwyfEiB4h5CWSNrveD/exec';
 
-            await fetch(GOOGLE_SCRIPT_URL, {
+      await fetch(GOOGLE_SCRIPT_URL, {
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
       });
 
-
       setStatus({ type: 'success', message: 'Thank you! Your message has been sent successfully.' });
       setFormData({ name: '', email: '', service: '', message: '' });
-    } catch (error) {
+    } catch {
       setStatus({ type: 'error', message: 'Network error. Please check your connection.' });
     } finally {
       setIsLoading(false);
@@ -163,65 +154,65 @@ const Contact = () => {
 
   return (
     <Container>
-      <Title>Contact Us</Title>
-      <SubTitle>Let's discuss your next big idea.</SubTitle>
+      <Title>Start Your App Project</Title>
+      <SubTitle>Share your idea, existing app upgrade, or bug report.</SubTitle>
 
       <Form onSubmit={handleSubmit}>
         <InputGroup>
           <Label htmlFor="name">Your Name *</Label>
-          <Input 
-            type="text" 
-            id="name" 
-            name="name" 
-            placeholder="John Doe" 
-            value={formData.name} 
-            onChange={handleChange} 
-            required 
+          <Input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Your name"
+            value={formData.name}
+            onChange={handleChange}
+            required
           />
         </InputGroup>
 
         <InputGroup>
-          <Label htmlFor="email">Your Gmail *</Label>
-          <Input 
-            type="email" 
-            id="email" 
-            name="email" 
-            placeholder="yourname@gmail.com" 
-            value={formData.email} 
-            onChange={handleChange} 
-            required 
+          <Label htmlFor="email">Your Email *</Label>
+          <Input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="name@email.com"
+            value={formData.email}
+            onChange={handleChange}
+            required
           />
         </InputGroup>
 
         <InputGroup>
-          <Label htmlFor="service">Which service do you need? *</Label>
-          <Select 
-            id="service" 
-            name="service" 
-            value={formData.service} 
-            onChange={handleChange} 
+          <Label htmlFor="service">Which app service do you need? *</Label>
+          <Select
+            id="service"
+            name="service"
+            value={formData.service}
+            onChange={handleChange}
             required
           >
             <option value="">Select a service...</option>
-            <option value="Software Development">Software Development</option>
-            <option value="Mobile App Development">Mobile App Development</option>
-            <option value="Website Development">Website Development</option>
-            <option value="UI/UX Design">UI/UX Design</option>
-            <option value="E-commerce Solutions">E-commerce Solutions</option>
-            <option value="Maintenance & Support">Maintenance & Support</option>
+            <option value="Idea to Live App">Idea to Live App</option>
+            <option value="Existing App Upgrade">Existing App Upgrade</option>
+            <option value="Any App Bug Fixing">Any App Bug Fixing</option>
+            <option value="UI/UX & Store Graphics">UI/UX &amp; Store Graphics</option>
+            <option value="Play Store & App Store Launch">Play Store &amp; App Store Launch</option>
+            <option value="Lifetime Bug Support">Lifetime Bug Support</option>
             <option value="Other">Other</option>
           </Select>
         </InputGroup>
 
         <InputGroup>
-          <Label htmlFor="message">How can we help you? *</Label>
-          <TextArea 
-            id="message" 
-            name="message" 
-            placeholder="Tell us about your project requirements..." 
-            value={formData.message} 
-            onChange={handleChange} 
-            required 
+          <Label htmlFor="message">Project details or bug description *</Label>
+          <TextArea
+            id="message"
+            name="message"
+            placeholder="Tell us about your app idea, current build, or issue..."
+            value={formData.message}
+            onChange={handleChange}
+            required
           />
         </InputGroup>
 
@@ -236,4 +227,3 @@ const Contact = () => {
 };
 
 export default Contact;
-

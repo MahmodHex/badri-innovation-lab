@@ -1,93 +1,89 @@
-import { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import styled from 'styled-components';
 
+interface BlogPost {
+  id: number;
+  title: string;
+  desc: string;
+  image?: string;
+  date?: string;
+}
+
 const Container = styled.div`
-  padding: 5rem 4rem;
-  max-width: 800px;
+  max-width: 820px;
   margin: 0 auto;
-  min-height: 80vh;
+  padding: 4rem 2rem;
+  min-height: 70vh;
 `;
 
-const BackButton = styled(Link)`
+const BackLink = styled(Link)`
   display: inline-block;
+  margin-bottom: 1.5rem;
   color: ${({ theme }) => theme.colors.primaryGreen};
-  font-weight: 600;
-  margin-bottom: 2rem;
-  &:hover { text-decoration: underline; }
-`;
-
-const ImageWrapper = styled.div`
-  width: 100%;
-  height: 350px;
-  border-radius: 16px;
-  overflow: hidden;
-  margin-bottom: 2rem;
-  background: ${({ theme }) => theme.colors.lightGreenAccent};
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-`;
-
-const BlogTitle = styled.h1`
-  font-size: 2.5rem;
   font-weight: 700;
+  text-decoration: none;
+`;
+
+const Title = styled.h1`
+  font-size: 2.3rem;
   color: ${({ theme }) => theme.colors.darkText};
   margin-bottom: 1rem;
 `;
 
-const BlogDate = styled.p`
-  color: ${({ theme }) => theme.colors.grayText};
-  font-size: 0.95rem;
+const CoverImage = styled.img`
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 16px;
   margin-bottom: 2rem;
-  border-bottom: 1px solid #eee;
-  padding-bottom: 1rem;
 `;
 
-const BlogDesc = styled.p`
-  font-size: 1.1rem;
+const BodyText = styled.p`
+  font-size: 1.08rem;
   line-height: 1.8;
-  color: ${({ theme }) => theme.colors.darkText};
+  color: #334155;
+  white-space: pre-line;
 `;
 
 const SingleBlog = () => {
   const { id } = useParams();
-  const [blog, setBlog] = useState<any>(null);
+  const [blog, setBlog] = useState<BlogPost | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/blogs`)
+    const apiUrl = import.meta.env.VITE_API_URL || 'https://badri-innovation-lab.onrender.com';
+    fetch(`${apiUrl}/api/blogs`)
       .then((res) => res.json())
-      .then((data) => {
-        const foundBlog = data.find((b: any) => b.id === Number(id));
+      .then((data: BlogPost[]) => {
+        const foundBlog = Array.isArray(data) ? data.find((b) => b.id === Number(id)) || null : null;
         setBlog(foundBlog);
         setLoading(false);
       })
       .catch(() => setLoading(false));
   }, [id]);
 
-  if (loading) return <Container>Loading...</Container>;
-  if (!blog) return <Container>Blog not found</Container>;
+  if (loading) {
+    return <Container><p>Loading article...</p></Container>;
+  }
+
+  if (!blog) {
+    return (
+      <Container>
+        <BackLink to="/blog">Back to Blog</BackLink>
+        <Title>Article not found</Title>
+      </Container>
+    );
+  }
 
   return (
     <Container>
-      <BackButton to="/blog">← Back to Insights</BackButton>
-      <ImageWrapper>
-        {blog.imageUrl ? (
-          <img src={blog.imageUrl} alt={blog.title} />
-        ) : (
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', fontSize: '5rem' }}>📄</div>
-        )}
-      </ImageWrapper>
-      <BlogTitle>{blog.title}</BlogTitle>
-      <BlogDate>{blog.date || 'Just now'}</BlogDate>
-      <BlogDesc>{blog.desc}</BlogDesc>
+      <BackLink to="/blog">Back to Blog</BackLink>
+      <Title>{blog.title}</Title>
+      {blog.image && <CoverImage src={blog.image} alt={blog.title} />}
+      <BodyText>{blog.desc}</BodyText>
     </Container>
   );
 };
 
 export default SingleBlog;
-
