@@ -91,6 +91,13 @@ const Card = styled.article`
   }
 `;
 
+const MetaRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+`;
+
 const PackageId = styled.span`
   font-size: 0.78rem;
   font-weight: 600;
@@ -98,8 +105,16 @@ const PackageId = styled.span`
   background: #f1f5f9;
   padding: 0.25rem 0.65rem;
   border-radius: 8px;
-  display: inline-block;
-  margin-bottom: 0.75rem;
+`;
+
+const StatusPill = styled.span`
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #15803d;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  padding: 0.25rem 0.65rem;
+  border-radius: 8px;
 `;
 
 const CardTitle = styled.h2`
@@ -115,7 +130,7 @@ const CardDesc = styled.p`
   line-height: 1.6;
 `;
 
-const LiveLink = styled(Link)`
+const StoreLink = styled.a`
   font-weight: 700;
   font-size: 0.95rem;
   color: ${({ theme }) => theme.colors.primaryGreen};
@@ -153,56 +168,39 @@ const PrimaryCta = styled(Link)`
   font-weight: 700;
 `;
 
-interface WorkItem {
+interface AppWorkItem {
   id: string;
   title: string;
   packageName: string;
+  status: string;
   desc: string;
-  to: string;
+  playUrl: string;
 }
 
-const workItems: WorkItem[] = [
+const apps: AppWorkItem[] = [
   {
-    id: 'creator-stock-smriti-pata',
-    title: 'Creator Stock App & Smriti Pata',
+    id: 'smriti-pata',
+    title: 'স্মৃতির পাতা',
     packageName: 'com.smritirpata',
-    desc: 'Creator media & memory app suite — built, upgraded, and backed with store graphics and bug fixes.',
-    to: '/products',
+    status: 'Open testing',
+    desc: 'Personal memory & journaling app on Google Play — active testing, UI polish, and bug support.',
+    playUrl: 'https://play.google.com/store/apps/details?id=com.smritirpata',
   },
   {
     id: 'code-editor',
-    title: 'Code Editor',
+    title: 'Code Editor . Preview .& More',
     packageName: 'com.CodeEditor',
-    desc: 'Mobile code editing & preview utility with fast syntax handling and ongoing crash support.',
-    to: '/products',
+    status: 'Production',
+    desc: 'Mobile code editing and live preview app in production with crash fixes and release support.',
+    playUrl: 'https://play.google.com/store/apps/details?id=com.CodeEditor',
   },
   {
-    id: 'all-media-downloader',
-    title: 'All Media Downloader',
-    packageName: 'com.badri.mediadownloader',
-    desc: 'High-speed Android media utility engineered for reliability, clean UI, and OS upgrades.',
-    to: '/products',
-  },
-  {
-    id: 'advanced-qr-suite',
-    title: 'Advanced QR Suite',
-    packageName: 'com.badri.qrsuite',
-    desc: 'Scanner and generator app with camera stability fixes, custom branding, and ASO assets.',
-    to: '/products',
-  },
-  {
-    id: 'maktabatut-tasnif',
-    title: 'Maktabatut Tasnif',
-    packageName: 'com.badri.maktabatuttasnif',
-    desc: 'Structured mobile reading & indexing app with offline search and lifetime bug support.',
-    to: '/products',
-  },
-  {
-    id: 'awc-platform',
-    title: 'AWC All-in-One App',
-    packageName: 'com.badri.awcapp',
-    desc: 'Unified mobile workflow app delivered from concept to store release with continuous patches.',
-    to: '/products',
+    id: 'creator-stock',
+    title: 'Creator Stock',
+    packageName: 'com.creatorstock.app',
+    status: 'Production',
+    desc: 'Creator asset & stock app in production with store graphics, updates, and lifetime bug support.',
+    playUrl: 'https://play.google.com/store/apps/details?id=com.creatorstock.app',
   },
 ];
 
@@ -212,26 +210,31 @@ const Work = () => {
       <Header />
 
       <HeroBanner>
-        <Badge>Showcase Team • Badri Innovation Lab</Badge>
+        <Badge>Google Play Console • Badri Innovation Lab</Badge>
         <Title>
-          Our <span>App Work</span>.
+          Our <span>Apps</span>.
         </Title>
         <Subtitle>
-          Over 100+ mobile launches, upgrades, bug fixes, and store-ready releases. 100%
-          app-focused engineering backed by lifetime bug support.
+          Only apps currently in our Play Console lineup — launches, upgrades, bug fixes, store
+          graphics, and lifetime bug support.
         </Subtitle>
       </HeroBanner>
 
       <ShowcaseSection>
         <Grid>
-          {workItems.map((item) => (
-            <Card key={item.id}>
+          {apps.map((app) => (
+            <Card key={app.id}>
               <div>
-                <PackageId>{item.packageName}</PackageId>
-                <CardTitle>{item.title}</CardTitle>
-                <CardDesc>{item.desc}</CardDesc>
+                <MetaRow>
+                  <PackageId>{app.packageName}</PackageId>
+                  <StatusPill>{app.status}</StatusPill>
+                </MetaRow>
+                <CardTitle>{app.title}</CardTitle>
+                <CardDesc>{app.desc}</CardDesc>
               </div>
-              <LiveLink to={item.to}>Visit Live →</LiveLink>
+              <StoreLink href={app.playUrl} target="_blank" rel="noopener noreferrer">
+                View on Play Store →
+              </StoreLink>
             </Card>
           ))}
         </Grid>
@@ -240,16 +243,16 @@ const Work = () => {
       <ProofBar>
         <div>
           <p style={{ color: '#00a86b', fontWeight: 700, fontSize: '0.85rem' }}>
-            REVIEWED ON CLUTCH • ★★★★★ 4.9 RATING
+            APP-ONLY STUDIO • LIFETIME BUG SUPPORT
           </p>
           <h2 style={{ fontSize: '1.75rem', marginTop: '0.35rem' }}>
-            Ready to launch, upgrade, or fix your app?
+            Need a new app, upgrade, or bug fix?
           </h2>
           <p style={{ color: '#cbd5e1', marginTop: '0.35rem' }}>
-            Book a Discovery Call or Tech Strategy Meeting for your mobile build.
+            Book a discovery call for your Android, iOS, or Flutter build.
           </p>
         </div>
-        <PrimaryCta to="/contact">Book a Discovery Call</PrimaryCta>
+        <PrimaryCta to="/contact">Schedule a Call</PrimaryCta>
       </ProofBar>
 
       <Footer />
